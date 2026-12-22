@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Preferences from "./Preferences";
 import InvertCursor from "./InvertCursor";
+import Frame from "./Frame";
 function ScrollToRoute() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function Layout() {
     <Navbar key={pathname} />
     <main id="main-content" tabIndex={-1}><Outlet /></main>
     <Footer />
+    <Frame />
     <InvertCursor />
   </div></Preferences>;
 }

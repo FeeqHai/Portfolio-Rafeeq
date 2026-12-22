@@ -1,10 +1,11 @@
 import { useState } from "react";
+import PageHeading from "../components/PageHeading";
 import { Download, ExternalLink, ZoomIn, ZoomOut } from "lucide-react";
 import resumePdf from "../assets/Mohamad_Rafeeq_Haiqal_Resume.pdf?url";
 import resumePreview from "../assets/resume-preview.webp";
 export default function Resume() {
   const [zoomed, setZoomed] = useState(false), [failed, setFailed] = useState(false);
-  return <div className="page-width resume-page"><div className="resume-intro"><h1 className="page-title">Resume.</h1><p>A snapshot of my professional journey and qualifications.</p></div>
+  return <div className="page-width standalone-page resume-page"><PageHeading title="Resume">A snapshot of my professional journey and qualifications.</PageHeading>
     <section className="resume-panel" aria-labelledby="resume-heading">
       <div className="resume-toolbar"><h2 id="resume-heading">Resume preview</h2><p>Mohamad Rafeeq Haiqal · 1 page · PDF</p><div className="button-row">
         <button className="button" aria-pressed={zoomed} aria-controls="resume-preview-window" disabled={failed} onClick={() => setZoomed(!zoomed)}>{zoomed ? <ZoomOut size={16} /> : <ZoomIn size={16} />}{zoomed ? "Fit to width" : "Zoom in"}</button>

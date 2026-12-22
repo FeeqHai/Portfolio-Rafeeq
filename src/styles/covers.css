@@ -1,0 +1,46 @@
+/* Project artwork. Sizes use container units so one drawing works in the globe, the stack and the dialog. */
+.cover-art { width: 100%; height: 100%; container-type: size; overflow: hidden; position: relative; background: #0d1114; }
+.cover-scene { position: absolute; inset: 0; perspective: 140cqw; }
+.cover-scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.cover-scene > * { position: absolute; }
+
+.laptop { width: 64cqw; }
+.laptop-lid { aspect-ratio: 1.94; padding: 1cqw; border-radius: 1.5cqw 1.5cqw 0 0; background: #050607; box-shadow: 0 0 0 .14cqw #6d7478, 0 3cqw 7cqw #0009; overflow: hidden; }
+.laptop-lid img { border-radius: .5cqw; }
+.laptop-base { width: 116%; height: 2.1cqw; margin-left: -8%; border-radius: .3cqw .3cqw 2cqw 2cqw; background: linear-gradient(#dfe3e5, #878e93 45%, #4b5154); box-shadow: 0 2.4cqw 5cqw #0009; }
+.phone { width: 21cqw; aspect-ratio: .462; padding: .75cqw; border-radius: 3cqw; background: #050607; box-shadow: 0 0 0 .16cqw #8b9296, 0 3cqw 6cqw #0009; overflow: hidden; }
+.phone img { border-radius: 2.3cqw; }
+.panel { border-radius: .9cqw; overflow: hidden; box-shadow: 0 0 0 .12cqw #ffffff3d, 0 3cqw 7cqw #000a; }
+
+.cover-inspection { background: radial-gradient(90cqw 70cqw at 78% -8%, #19a5a0 0%, #0b5557 34%, #062426 62%, #05090b 100%); }
+.inspection-laptop { width: 72cqw; left: 20cqw; top: 23cqh; transform: rotateX(5deg) rotateY(-13deg) rotateZ(1deg); }
+.inspection-login { width: 34cqw; aspect-ratio: 1.6; left: 5cqw; top: 46cqh; z-index: 2; transform: translateZ(8cqw) rotateY(16deg); }
+.inspection-login img { object-position: center; transform: scale(1.5); }
+
+.cover-masakgram { background: radial-gradient(70cqw 60cqw at 8% 108%, #ff7a1a 0%, #a13a07 30%, #35140a 58%, #120c0a 100%); }
+.masak-mark { left: 7cqw; top: 26cqh; text-align: left; color: #ff8a2b; }
+.masak-mark .bowl { width: 21cqw; display: block; filter: drop-shadow(0 0 4cqw #ff7a1a80); }
+.masak-mark p { margin: 3.5cqw 0 0; font-family: "Archivo", "Inter", sans-serif; font-weight: 750; font-size: 4.7cqw; line-height: 1; font-stretch: 116%; letter-spacing: -.035em; color: #fff4ea; }
+.masak-front { z-index: 2; width: 58cqw; aspect-ratio: 1.6; left: 47cqw; top: 38cqh; transform: rotateY(-20deg) rotateX(4deg) rotateZ(1.5deg); }
+.masak-back { width: 48cqw; aspect-ratio: 1.6; left: 40cqw; top: 14cqh; opacity: .75; transform: translateZ(-14cqw) rotateY(-20deg) rotateX(4deg) rotateZ(1.5deg); }
+[data-motion="true"] .steam { animation: steam 2.8s ease-in-out infinite; }
+.steam:nth-of-type(2) { animation-delay: -.9s !important; }
+.steam:nth-of-type(3) { animation-delay: -1.8s !important; }
+@keyframes steam { 0%, 100% { opacity: .35; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+.cover-ideas { background: radial-gradient(60cqw 50cqw at 85% 100%, #ff5fb7 0%, #ff5fb700 70%), linear-gradient(135deg, #3d17c8 0%, #7a35f0 48%, #b45cff 100%); }
+.ideas-word { left: 0; right: 0; top: 8cqh; margin: 0; text-align: center; font-family: "Archivo", "Inter", sans-serif; font-weight: 850; font-size: 25cqw; line-height: .86; font-stretch: 125%; letter-spacing: -.055em; color: #ffffffe8; }
+.ideas-laptop { width: 58cqw; left: 21cqw; top: 40cqh; transform: rotateX(7deg); }
+.ideas-about { width: 27cqw; aspect-ratio: 1.5; left: 70cqw; top: 58cqh; z-index: 2; transform: translateZ(6cqw) rotateY(-20deg) rotateZ(3deg); }
+
+.cover-srs-patrol { background: linear-gradient(120deg, #1a5ac4 0%, #0f3d87 45%, #071d44 100%); }
+.srs-disc { width: 66cqw; aspect-ratio: 1; border-radius: 50%; left: 37cqw; top: 5cqh; background: #ffd100; transform: translateZ(-12cqw); }
+.srs-word { left: 5cqw; top: 46cqh; margin: 0; font-family: "Archivo", "Inter", sans-serif; font-weight: 850; font-size: 13.6cqw; line-height: .85; font-stretch: 120%; letter-spacing: -.06em; color: #fff; }
+.srs-front { z-index: 2; left: 57cqw; top: 17cqh; width: 24cqw; transform: translateZ(4cqw) rotateY(-8deg); }
+.srs-left { left: 43cqw; top: 34cqh; transform: rotateY(16deg) rotateZ(-7deg); }
+.srs-right { left: 78cqw; top: 30cqh; transform: rotateY(-20deg) rotateZ(7deg); }
+
+.cover-food { background: linear-gradient(180deg, #006fd0 0%, #2d8bc0 22%, #8dbb62 58%, #ffee1c 100%); }
+.food-laptop { width: 66cqw; left: 8cqw; top: 24cqh; transform: rotateX(5deg) rotateY(12deg) rotateZ(-1deg); }
+.food-login { width: 35cqw; aspect-ratio: 1.75; left: 61cqw; top: 49cqh; z-index: 2; transform: translateZ(8cqw) rotateY(-15deg); }
+.food-login img { object-position: 50% 20%; transform: scale(1.4); transform-origin: 50% 14%; }

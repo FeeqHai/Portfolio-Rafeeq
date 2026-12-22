@@ -1,0 +1,77 @@
+.experience-section { scroll-margin-top: 72px; padding-bottom: 70px; }
+.tl { position: relative; padding: 20vh 0 12vh; }
+.tl-rail { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; }
+.tl-rail::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(#87919799 0 2px, transparent 2px 7px); mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent); }
+.tl-travelled { position: absolute; top: 0; left: -.5px; width: 2px; height: var(--travelled, 0); background: linear-gradient(transparent, var(--accent) 120px); }
+.tl-marker { position: sticky; top: calc(50vh - 66px); display: grid; justify-items: center; gap: 8px; width: 21px; margin-left: -10px; }
+.tl-marker b { width: 15px; height: 15px; background: var(--paper); box-shadow: 0 0 0 6px #0b0d0f, 0 0 26px 6px #f2f3ef40; }
+.tl-marker i { width: 3px; height: 50px; background: repeating-linear-gradient(var(--paper) 0 3px, transparent 3px 8px); mask-image: linear-gradient(transparent, #000); }
+.tl-marker i:last-child { mask-image: linear-gradient(#000, transparent); }
+
+.tl-entry { position: relative; width: calc(50% - 74px); min-height: 640px; }
+.tl-entry:nth-of-type(even) { margin-left: auto; }
+@media (min-width: 900px) { .tl-entry:not(:last-child) { margin-bottom: -70px; } }
+.tl-entry::before { content: ""; position: absolute; top: 34px; left: 100%; width: 74px; border-top: 1px solid #5f6a71; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, 0, 0, 1) .1s; }
+.tl-entry::after { content: ""; position: absolute; top: 31px; left: calc(100% - 4px); width: 7px; height: 7px; border-radius: 50%; background: #cfd6d8; z-index: 2; }
+.tl-entry:nth-of-type(even)::before { left: auto; right: 100%; transform-origin: right; }
+.tl-entry:nth-of-type(even)::after { left: -4px; }
+.tl-entry[data-open="true"]::before { transform: none; }
+.tl-node { position: absolute; top: 29px; left: calc(100% + 69px); width: 11px; height: 11px; border: 1px solid #b9c2c6; background: #0b0d0f; transition: background .3s, border-color .3s; }
+.tl-entry:nth-of-type(even) .tl-node { left: auto; right: calc(100% + 69px); }
+.tl-entry[data-passed="true"] .tl-node { background: var(--accent); border-color: var(--accent); }
+
+.tl-card { border: 1px solid #4b515b; background: #0f1316; transition: border-color .4s; }
+.tl-entry[data-open="true"] .tl-card { border-color: #7b868c; }
+.tl-card header { display: flex; align-items: stretch; min-height: 68px; }
+.tl-number { width: 68px; display: grid; place-items: center; border-right: 1px solid #4b515b; font: 15px "Geist Mono", monospace; transition: background .4s, color .4s; }
+.tl-entry[data-open="true"] .tl-number { background: var(--paper); color: #0b0d0f; }
+.tl-card h2, .tl-card h3 { margin: 0; padding: 14px 22px; align-self: center; font: 500 17px/1.35 "Geist Mono", monospace; letter-spacing: -.02em; }
+.tl-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .75s cubic-bezier(.2, 0, 0, 1); }
+.tl-entry[data-open="true"] .tl-body { grid-template-rows: 1fr; }
+.tl-body > div { overflow: hidden; min-height: 0; }
+.tl-art { height: 253px; border-top: 1px solid #4b515b; overflow: hidden; }
+.tl-art img { transition: transform 1.2s cubic-bezier(.2, 0, 0, 1); transform: scale(1.12); }
+.tl-entry[data-open="true"] .tl-art img { transform: none; }
+.tl-text { padding: 20px 22px 6px; }
+.tl-text p { margin: 0 0 14px; color: #a9b3b9; font-size: 14px; line-height: 1.65; }
+.tl-text p:first-child { color: #e4e8e6; font-size: 15px; }
+.tl-card footer { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; border-top: 1px dotted #4b515b; padding: 14px 22px; font: 12px "Geist Mono", monospace; color: #c4ccd0; }
+.tl-date { color: var(--accent); }
+.tl-branch { list-style: none; margin: 0 0 0 33px; padding: 0; opacity: 0; transition: opacity .5s .35s; }
+.tl-entry[data-open="true"] .tl-branch { opacity: 1; }
+.tl-branch li { position: relative; padding: 18px 0 0 34px; font: 12px "Geist Mono", monospace; color: #c4ccd0; }
+.tl-branch li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 26px; border: solid #5f6a71; border-width: 0 0 1px 1px; }
+.tl-branch li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid #5f6a71; }
+
+.art-pictures { height: 100%; display: grid; gap: 1px; background: #4b515b; }
+.art-pictures > * { min-height: 0; overflow: hidden; }
+.art-pictures.count-2 { grid-template-columns: 1.35fr 1fr; }
+.art-pictures.count-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; }
+.art-pictures.count-3 img:first-child { grid-row: span 2; }
+.art-pictures img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+.art-workflow { height: 100%; background: #0c1012; display: grid; place-items: center; }
+.art-workflow svg { width: 100%; height: 100%; }
+.flow-line { stroke: #87939a; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; stroke-width: 1.6; }
+.flow-token { fill: var(--accent); offset-path: path("M88 125H412"); }
+[data-motion="true"] .flow-token { animation: flow 3.6s ease-in-out infinite alternate; }
+@keyframes flow { to { offset-distance: 100%; } }
+.flow-number { font: 15px "Geist Mono", monospace; fill: var(--paper); }
+.flow-label { font: 12px "Geist Mono", monospace; fill: #aeb7bc; }
+
+@media (max-width: 899px) {
+  .tl { padding: 28px 0 30px 34px; }
+  .tl-rail { left: 7px; }
+  .tl-entry, .tl-entry:nth-of-type(even) { width: 100%; min-height: 0; margin: 0 0 44px; }
+  .tl-entry::before, .tl-entry:nth-of-type(even)::before { left: auto; right: 100%; width: 27px; transform-origin: right; }
+  .tl-entry::after, .tl-entry:nth-of-type(even)::after { left: -4px; }
+  .tl-node, .tl-entry:nth-of-type(even) .tl-node { left: auto; right: calc(100% + 21px); }
+}
+@media (max-width: 650px) {
+  .tl { padding-left: 26px; } .tl-rail { left: 5px; }
+  .tl-entry::before, .tl-entry:nth-of-type(even)::before { width: 20px; }
+  .tl-node, .tl-entry:nth-of-type(even) .tl-node { right: calc(100% + 15px); }
+  .tl-card header { min-height: 56px; } .tl-number { width: 52px; flex: none; }
+  .tl-card h2, .tl-card h3 { font-size: 15px; padding: 12px 16px; }
+  .tl-art { height: 200px; } .tl-text { padding: 16px 16px 4px; } .tl-card footer { padding: 12px 16px; }
+  .tl-branch { margin-left: 25px; }
+}

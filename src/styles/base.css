@@ -1,0 +1,53 @@
+:root {
+  font-family: "Inter", Arial, sans-serif;
+  color: #f2f3ef; background: #0b0d0f;
+  --paper: #f2f3ef; --muted: #a3a8ae; --line: #343b41; --accent: #c6f79c;
+  font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 0; }
+body { margin: 0; min-width: 320px; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+img { max-width: 100%; }
+::selection { background: var(--accent); color: #0b0d0f; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+main:focus { outline: none; }
+.mono { font-family: "Geist Mono", ui-monospace, "Consolas", monospace; font-size: 12px; font-weight: 400; letter-spacing: .02em; }
+.page-width { width: calc(100% - 112px); max-width: max(1320px, min(82vw, 1640px)); margin: 0 auto; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; background: transparent; border: 1px solid transparent; }
+.icon-button:hover { border-color: var(--line); background: #1a1e22; }
+.skip-link { position: fixed; top: 8px; left: 20px; z-index: 300; padding: 14px 20px; background: var(--accent); color: #111; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+html.custom-cursor, html.custom-cursor a, html.custom-cursor button, html.custom-cursor summary { cursor: none; }
+html:has(dialog[open]), html:has(dialog[open]) a, html:has(dialog[open]) button { cursor: auto; }
+.project-dialog { position: fixed; inset: 0; margin: auto; max-height: 88svh; width: min(1000px, calc(100% - 36px)); background: #11161a; color: var(--paper); border: 1px solid #5b656c; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+.project-dialog::backdrop { background: #050709dc; backdrop-filter: blur(8px); }
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; padding: 12px 26px; border-bottom: 1px solid var(--line); background: #11161a; position: sticky; top: 0; z-index: 2; }
+.dialog-heading > span { color: #a9b5bd; }
+.dialog-content { padding: 30px; }
+.dialog-content h2 { font-family: "Archivo", "Inter", sans-serif; font-weight: 720; font-size: clamp(28px, 4vw, 46px); line-height: 1.05; font-stretch: 112%; letter-spacing: -.04em; margin: 0 0 12px; }
+.project-summary { color: #b5c0c5; margin-bottom: 26px; }
+.project-gallery { background: #080b0e; border: 1px solid #35414a; }
+.dialog-cover { aspect-ratio: 2.3; border-bottom: 1px solid var(--line); }
+.gallery-note { margin: 12px 0 0; color: #98a3aa; font-size: 12px; }
+.project-gallery > img { display: block; width: 100%; max-height: 50svh; object-fit: contain; }
+.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 6px; border-top: 1px solid #35414a; }
+.project-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 30px 0; }
+.project-notes h3 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.project-notes p { color: #aeb8bf; font-size: 14px; line-height: 1.8; }
+.technology-list { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 10px 25px; font: 11px "Geist Mono", monospace; color: var(--accent); }
+.resume-page { max-width: 1050px; }
+.resume-panel { border: 1px solid #515c64; background: #11161a; }
+.resume-toolbar { padding: 24px; border-bottom: 1px solid #34414a; }
+.resume-toolbar h2 { font-size: 17px; font-weight: 600; margin-bottom: 5px; }
+.resume-toolbar p { color: #aeb8bf; font-size: 13px; margin-bottom: 22px; }
+.resume-toolbar .button { min-height: 44px; padding: 0 17px; gap: 12px; font-size: 12px; }
+.resume-help { padding: 18px 24px; font-size: 13px; line-height: 1.7; color: #b1bbc2; }
+.resume-window { max-height: min(65svh, 850px); overflow: auto; padding: 24px; background: #070a0c; }
+.resume-window img { margin: auto; height: auto; display: block; background: white; }
+.resume-date { padding: 16px; text-align: center; color: #94a0a8; font-size: 12px; }

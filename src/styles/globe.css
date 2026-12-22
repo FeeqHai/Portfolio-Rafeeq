@@ -1,0 +1,40 @@
+.hero { display: grid; grid-template-columns: minmax(0, 57%) minmax(0, 43%); align-items: center; min-height: max(600px, calc(100svh - 72px - 34px)); position: relative; }
+.hero-copy { position: relative; z-index: 2; padding: 40px 0 56px; }
+.hero-eyebrow { display: flex; align-items: center; gap: 22px; max-width: 610px; color: #c5c9cd; margin-bottom: 38px; white-space: nowrap; }
+.label-line { flex: 1; border-top: 1px dotted #8b9292; position: relative; min-width: 24px; }
+.label-line::after { content: ""; width: 7px; height: 7px; position: absolute; right: 0; top: -4px; background: var(--accent); }
+.hero h1 { font-family: "Archivo", "Inter", sans-serif; font-weight: 760; font-size: clamp(50px, 5.1vw, 90px); line-height: 1.02; font-stretch: 114%; letter-spacing: -.045em; margin: 0 0 30px; white-space: nowrap; }
+.hero h1 .line { display: block; width: max-content; overflow: clip; overflow-clip-margin: .02em; padding-bottom: .14em; margin-bottom: -.14em; }
+.hero h1 .line > span { display: block; }
+.hero-copy > p { color: #b7bec4; font-size: 17px; line-height: 1.65; max-width: 480px; margin: 0 0 36px; }
+
+[data-motion="true"] .hero h1 .line > span { transform: translateY(112%); transition: transform 1s cubic-bezier(.16, 1, .3, 1); }
+[data-motion="true"] .hero h1 .line:nth-child(2) > span { transition-delay: .09s; }
+[data-motion="true"] .hero.is-ready h1 .line > span { transform: none; }
+[data-motion="true"] .hero .hero-eyebrow, [data-motion="true"] .hero-copy > p, [data-motion="true"] .hero-copy .button-row { opacity: 0; transition: opacity .7s .35s; }
+[data-motion="true"] .hero.is-ready .hero-eyebrow, [data-motion="true"] .hero.is-ready .hero-copy > p, [data-motion="true"] .hero.is-ready .button-row { opacity: 1; }
+
+.globe-scene { position: relative; width: 124%; margin-left: -15%; aspect-ratio: 1; max-height: calc(100svh - 110px); perspective: 1250px; perspective-origin: 50% 46%; cursor: grab; touch-action: pan-y; user-select: none; }
+.globe-scene[data-grabbed="true"] { cursor: grabbing; }
+.globe { position: absolute; inset: 0; transform-style: preserve-3d; }
+.globe-ring { position: absolute; left: 50%; top: 50%; width: calc(var(--radius, 300px) * 2 * cos(var(--latitude))); aspect-ratio: 1; border: 1px dotted #aab3b066; border-radius: 50%; transform: translate(-50%, -50%) translateY(calc(var(--radius, 300px) * -1 * sin(var(--latitude)))) rotateX(90deg); }
+.globe-card { position: absolute; left: 50%; top: 50%; border-radius: 5px; overflow: hidden; background: #0f1316; box-shadow: 0 0 0 1px #d9e2e059, 0 0 24px #0007; transition: filter .5s; will-change: transform, opacity; }
+.globe-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.globe-card.is-art { width: 196px; height: 116px; margin: -58px 0 0 -98px; }
+.globe-card.is-wide { width: 162px; height: 96px; margin: -48px 0 0 -81px; }
+.globe-card.is-phone { width: 68px; height: 146px; margin: -73px 0 0 -34px; border-radius: 10px; box-shadow: 0 0 0 3px #07090a, 0 0 0 4px #aeb8b680; }
+.globe-card.is-page { width: 92px; height: 130px; margin: -65px 0 0 -46px; }
+.globe-card[data-layer="middle"] { filter: blur(.6px) saturate(.7); }
+.globe-card[data-layer="far"] { filter: blur(2.6px) saturate(.45) brightness(.7); }
+.globe-panel { position: absolute; left: 50%; top: 49%; width: 43%; aspect-ratio: 1.76; border-radius: 6px; overflow: hidden; background: #0f1214; box-shadow: 0 0 0 1px #e9f3efaa, 0 0 46px #7fe3d438, 0 34px 70px #000c; will-change: transform; }
+.globe-panel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+.globe .steam { animation: none !important; }
+
+.glyph { position: absolute; color: #9aa3a3; font: 13px "Geist Mono", monospace; opacity: .7; }
+.glyph-a { left: 9%; top: 20%; } .glyph-b { right: 8%; top: 26%; } .glyph-c { left: 20%; bottom: 7%; }
+.glyph-d, .glyph-e, .glyph-f { width: 6px; height: 6px; border: 1px solid #9aa3a3; }
+.glyph-d { right: 20%; top: 8%; } .glyph-e { right: 5%; bottom: 25%; background: var(--accent); border: 0; opacity: 1; } .glyph-f { left: 5%; bottom: 36%; }
+[data-motion="true"] .glyph { animation: drift 9s ease-in-out infinite alternate; }
+[data-motion="true"] .glyph-b, [data-motion="true"] .glyph-e { animation-duration: 12s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translate(-7px, 9px); } to { transform: translate(9px, -13px) rotate(24deg); } }

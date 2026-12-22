@@ -1,177 +1,46 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import FlipCard from "../components/FlipCard";
-import CardStack from "../components/CardStack";
-import FluidGlass from "../components/FluidGlass";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import PageHeading from "../components/PageHeading";
+import Scramble from "../components/Scramble";
+import SectionLabel from "../components/SectionLabel";
 import { social } from "../data/portfolio";
-import ProfilePicture from "../assets/ProfilePicture.webp";
+import profile from "../assets/shots/profile.webp";
+import photography from "../assets/cool-pose.webp";
+import style from "../assets/shots/photo-style.webp";
+import intern from "../assets/shots/photo-intern.webp";
+import gym from "../assets/shots/photo-gym.webp";
+import portrait from "../assets/shots/photo-portrait.webp";
 
-// Import images for card stack
-import coolPose from "../assets/cool-pose.webp";
-import handsome from "../assets/handsome.webp";
-import intern from "../assets/intern.webp";
-import selfPort from "../assets/profile-pic-ws.webp";
-import gym from "../assets/gym.webp";
+const contacts = [
+  ["Email", social.email, `mailto:${social.email}`],
+  ["Phone", "+60 16-460 5842", "tel:+60164605842"],
+  ["Based in", "Selangor, Malaysia"],
+  ["GitHub", "FeeqHai", social.github],
+  ["LinkedIn", "rafeeq-haiqal", social.linkedin],
+];
+const photos = [
+  [intern, "Work experience", "Rafeeq with a colleague in a computer lab", "wide"],
+  [style, "Style", "Rafeeq smiling in a red shirt", "square"],
+  [gym, "Hobby", "Rafeeq taking a mirror photo at the gym", "wide"],
+  [portrait, "Portrait", "Photo collage about Rafeeq", "square"],
+  [photography, "Photography", "Rafeeq posing in front of large red letters", "square"],
+];
 
-function About() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Contact info for FlipCard back
-  const contacts = [
-    { icon: "📧", value: social.email },
-    { icon: "📱", value: "+60 16-460 5842" },
-    { icon: "📍", value: "Selangor, Malaysia" },
-  ];
-
-  const socials = {
-    github: social.github,
-    linkedin: social.linkedin,
-  };
-
-  // Images for CardStack (with dimensions based on aspect ratios, scaled to ~260px base)
-  // Landscape images scaled 150% (260 * 1.5 = 390px width)
-  const stackImages = [
-    {
-      id: 1,
-      src: coolPose,
-      alt: "Cool Pose",
-      label: "Photography",
-      width: 260,
-      height: 260,
-    }, // Square
-    {
-      id: 2,
-      src: handsome,
-      alt: "Handsome",
-      label: "Style",
-      width: 260,
-      height: 260,
-    }, // Square
-    {
-      id: 3,
-      src: intern,
-      alt: "Internship",
-      label: "Work Experience",
-      width: 390,
-      height: 260,
-    }, // 3:2 Landscape (390x260)
-    {
-      id: 4,
-      src: gym,
-      alt: "Gym",
-      label: "Hobby",
-      width: 390,
-      height: 219,
-    }, // 16:9 Landscape (390x219)
-    {
-      id: 5,
-      src: selfPort,
-      alt: "Self portrait",
-      label: "Portrait",
-      width: 260,
-      height: 260,
-    }, // Square
-  ];
-
-  return (
-    <div className="min-h-screen pt-24 pb-16 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Page Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            About Me
-          </h1>
-          <p className="text-white/60 max-w-xl mx-auto">
-            Get to know more about who I am and what drives me.
-          </p>
-        </motion.div>
-
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-[minmax(200px,auto)]">
-          {/* Left: FlipCard (spans 2 rows) */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:row-span-2 min-h-[400px] lg:min-h-[500px]"
-          >
-            <FlipCard
-              frontImage={ProfilePicture}
-              frontAlt="Rafeeq Haiqal"
-              name="Rafeeq Haiqal"
-              role="Computer Science student, UTeM"
-              contacts={contacts}
-              socials={socials}
-              className="w-full h-full"
-            />
-          </motion.div>
-
-          {/* Top-Right: About Me Text Card */}
-          <motion.div
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="lg:col-span-2"
-          >
-            <FluidGlass className="h-full p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-white mb-4">
-                Hello, I'm Rafeeq! 👋
-              </h2>
-              <div className="space-y-4 text-white/70 leading-relaxed">
-                <p>
-                  I'm a Computer Science student at{" "}
-                  <span className="text-white font-medium">
-                    Universiti Teknikal Malaysia Melaka (UTeM)
-                  </span>
-                  , specialising in software development and expecting to
-                  graduate in 2027.
-                </p>
-                <p>
-                  I build web, mobile and business applications. For my final
-                  year project I'm developing the SRS Digital Patrol System with
-                  Flutter and PHP. I've also worked with React and Firebase, and
-                  with Java, Spring Boot and local language models.
-                </p>
-                <p>
-                  Before UTeM, I completed a Diploma in Information Technology
-                  at Politeknik Besut Terengganu and an internship at Universiti
-                  Malaysia Kelantan, where I developed the IDEAS website.
-                </p>
-              </div>
-            </FluidGlass>
-          </motion.div>
-
-          {/* Bottom-Right: CardStack */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="lg:col-span-2 min-h-[300px] flex flex-col"
-          >
-            <div className="flex-1 relative">
-              <CardStack
-                images={stackImages}
-                cardWidth={isMobile ? 280 : 400}
-                cardHeight={isMobile ? 280 : 400}
-              />
-            </div>
-          </motion.div>
-        </div>
+export default function About() {
+  return <div className="page-width standalone-page about-page">
+    <PageHeading title="About me" />
+    <div className="about-lead">
+      <figure className="framed"><img src={profile} alt="Rafeeq Haiqal" width={1100} height={1243} /><figcaption className="mono"><span>Rafeeq Haiqal</span><span>UTeM</span></figcaption></figure>
+      <div>
+        <p className="about-statement">Hello, I’m Rafeeq. I build web, mobile and business applications.</p>
+        <p>I’m a Computer Science student at Universiti Teknikal Malaysia Melaka (UTeM), specialising in software development and expecting to graduate in 2027.</p>
+        <p>For my final year project I’m developing the SRS Digital Patrol System with Flutter and PHP. I’ve also worked with React and Firebase, and with Java, Spring Boot and local language models.</p>
+        <p>Before UTeM, I completed a Diploma in Information Technology at Politeknik Besut Terengganu and an internship at Universiti Malaysia Kelantan, where I developed the IDEAS website.</p>
+        <dl className="contact-list">{contacts.map(([label, value, link]) => <div key={label}><dt>{label}</dt><dd>{link ? <a href={link} {...(link.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{value}{link.startsWith("http") && <><ArrowUpRight size={13} /><span className="sr-only"> (opens in new tab)</span></>}</a> : value}</dd></div>)}</dl>
+        <div className="button-row"><Link className="button button-primary" to="/resume"><Scramble>View resume</Scramble> <ArrowUpRight size={16} /></Link><Link className="button" to="/academic"><Scramble>Education</Scramble> <ArrowUpRight size={16} /></Link></div>
       </div>
     </div>
-  );
+    <SectionLabel number="—">In pictures</SectionLabel>
+    <div className="photo-strip" role="region" aria-label="Photos" tabIndex={0}>{photos.map(([src, label, alt, shape]) => <figure key={label} className={`is-${shape}`}><img src={src} alt={alt} loading="lazy" /><figcaption className="mono">{label}</figcaption></figure>)}</div>
+  </div>;
 }
-
-export default About;
