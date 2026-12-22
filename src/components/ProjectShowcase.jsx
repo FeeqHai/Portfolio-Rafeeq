@@ -31,8 +31,8 @@ export default function ProjectShowcase() {
         const difference = index - progress;
         const behind = Math.max(difference, 0);
         const outgoing = Math.max(-difference, 0);
-        card.style.transform = `translate3d(0, ${-behind * 52 - outgoing * scene.clientHeight * 1.15}px, 0) scale(${1 - Math.min(behind, 3) * 0.065})`;
-        card.style.opacity = String(clamp(1 - outgoing * 1.6, 0, 1));
+        card.style.transform = `translate3d(0, ${-Math.min(behind, 2) * 52 - outgoing * scene.clientHeight * 1.15}px, 0) scale(${1 - Math.min(behind, 3) * 0.065})`;
+        card.style.opacity = String(clamp(1 - outgoing * 1.6, 0, 1) * clamp(3 - behind, 0, 1));
       });
       frame = 0;
     }
@@ -62,7 +62,9 @@ export default function ProjectShowcase() {
           {projects.map((project, index) => <article ref={(node) => { cards.current[index] = node; }} key={project.id} className={`project-cover tone-${project.tone}`} style={{ zIndex: projects.length - index }} inert={enhanced && index !== active ? true : undefined}>
             {!enhanced && <div className="mobile-project-meta"><p className="mono">{project.year} / {project.category}</p><h3>{project.title}</h3></div>}
             <button className="cover-button" onClick={() => setSelected(project)} aria-label={`View project: ${project.title}`}>
-              <img src={project.cover} alt={`${project.title} interface`} width={1850} height={925} loading="lazy" />
+              {project.cover
+                ? <img src={project.cover} alt={`${project.title} interface`} width={1850} height={925} loading="lazy" />
+                : <span className="text-cover">{project.highlights.map((highlight) => <span key={highlight}>{highlight}</span>)}</span>}
               <span className="view-project">View project <ArrowUpRight size={15} /></span>
               <span className="cover-caption">{project.title}<span>{project.category}</span></span>
             </button>

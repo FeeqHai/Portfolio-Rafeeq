@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { projects } from "../data/portfolio";
 import { usePreferences } from "../hooks/usePreferences";
-const cards = projects.flatMap((project) => project.images.map((src) => ({ src, title: project.title })));
+const cards = projects.flatMap((project) => (project.images ?? []).map((src) => ({ src, title: project.title })));
 const points = cards.map((_, index) => {
   const y = 1 - (index / (cards.length - 1)) * 2;
   const radius = Math.sqrt(1 - y * y);

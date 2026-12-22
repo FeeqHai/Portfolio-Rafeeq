@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import FlipCard from "../components/FlipCard";
 import CardStack from "../components/CardStack";
 import FluidGlass from "../components/FluidGlass";
+import { social } from "../data/portfolio";
 import ProfilePicture from "../assets/ProfilePicture.webp";
 
 // Import images for card stack
@@ -24,14 +25,14 @@ function About() {
 
   // Contact info for FlipCard back
   const contacts = [
-    { icon: "📧", value: "oxbbn123@gmail.com" },
+    { icon: "📧", value: social.email },
     { icon: "📱", value: "+60 16-460 5842" },
-    { icon: "📍", value: "Kelantan, Malaysia" },
+    { icon: "📍", value: "Selangor, Malaysia" },
   ];
 
   const socials = {
-    github: "https://github.com/FeeqHai",
-    linkedin: "www.linkedin.com/in/rafeeq-haiqal-a187a624b",
+    github: social.github,
+    linkedin: social.linkedin,
   };
 
   // Images for CardStack (with dimensions based on aspect ratios, scaled to ~260px base)
@@ -72,8 +73,8 @@ function About() {
     {
       id: 5,
       src: selfPort,
-      alt: "self Protrait",
-      label: "Potrait",
+      alt: "Self portrait",
+      label: "Portrait",
       width: 260,
       height: 260,
     }, // Square
@@ -110,7 +111,7 @@ function About() {
               frontImage={ProfilePicture}
               frontAlt="Rafeeq Haiqal"
               name="Rafeeq Haiqal"
-              role="Software Engineer & UI/UX Enthusiast"
+              role="Computer Science student, UTeM"
               contacts={contacts}
               socials={socials}
               className="w-full h-full"
@@ -130,24 +131,23 @@ function About() {
               </h2>
               <div className="space-y-4 text-white/70 leading-relaxed">
                 <p>
-                  I'm a passionate IT student at{" "}
+                  I'm a Computer Science student at{" "}
                   <span className="text-white font-medium">
                     Universiti Teknikal Malaysia Melaka (UTeM)
-                  </span>{" "}
-                  with a deep love for building digital experiences.
+                  </span>
+                  , specialising in software development and expecting to
+                  graduate in 2027.
                 </p>
                 <p>
-                  My journey started with simple curiosity about how the web
-                  works, leading me to dive deep into{" "}
-                  <span className="text-cyan-400">React</span>,{" "}
-                  <span className="text-purple-400">UX Design</span>, and{" "}
-                  <span className="text-emerald-400">Interactive UI</span>. I
-                  love turning complex problems into simple, beautiful
-                  interfaces.
+                  I build web, mobile and business applications. For my final
+                  year project I'm developing the SRS Digital Patrol System with
+                  Flutter and PHP. I've also worked with React and Firebase, and
+                  with Java, Spring Boot and local language models.
                 </p>
                 <p>
-                  When I'm not coding, I'm exploring new tech,understanding new
-                  concept, and refining my design skills.
+                  Before UTeM, I completed a Diploma in Information Technology
+                  at Politeknik Besut Terengganu and an internship at Universiti
+                  Malaysia Kelantan, where I developed the IDEAS website.
                 </p>
               </div>
             </FluidGlass>

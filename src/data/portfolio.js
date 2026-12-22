@@ -6,11 +6,23 @@ import ideas from "../assets/ideasWeli.webp";
 import ideasAbout from "../assets/ideasWeliAbout.webp";
 
 export const projects = [
+  { id: "srs-patrol", title: "SRS Digital Patrol System", year: "2026", category: "Final year project", tone: "charcoal",
+    highlights: ["QR attendance", "GPS location checks", "Incident reporting", "SOS alerts"],
+    summary: "Paper patrol logbooks, replaced by a mobile app.",
+    description: "A patrol management app for Malaysia’s volunteer neighbourhood patrols (Skim Rondaan Sukarela). It covers QR attendance with location checks, equipment tracking, incident reports with photos, SOS alerts and the monthly summary report.",
+    contribution: "Designing and building the Flutter client, PHP REST API and MySQL database on my own as my UTeM final year project, with separate workflows for chairmen, squad leaders and patrollers.",
+    technologies: ["Flutter", "Dart", "PHP", "MySQL"], link: "https://github.com/FeeqHai/srs-patrol-app", linkLabel: "View code" },
   { id: "inspection", title: "Inspection Report System", year: "2026", category: "Web application", cover: inspection, images: [inspection, inspectionLogin], tone: "charcoal",
     summary: "Inspection planning and role-based reporting.",
     description: "A web application for inspection planning, equipment records, photo uploads and report generation, with Inspector, Supervisor and Admin workflows.",
     contribution: "Contributed to the application using React, Firebase and Mantine UI, supporting the different roles involved in preparing and reviewing inspection reports.",
     technologies: ["React", "Firebase", "Mantine UI"] },
+  { id: "masakgram", title: "MasakGramPrompt", year: "Group project", category: "AI nutrition dashboard", tone: "violet",
+    highlights: ["5 local language models", "4 prompting techniques", "50 cooking transcripts", "CSV and Excel exports"],
+    summary: "Nutrition analysis from Malay-English cooking videos.",
+    description: "A dashboard that uses locally hosted language models to estimate nutrition from Malay-English cooking transcripts. It compares five models and four prompting techniques across 50 transcripts, with reference-based evaluation and CSV and Excel exports.",
+    contribution: "Contributed to the nutrition-analysis dashboard as part of a university group project, using Java, Spring Boot, MySQL and Ollama.",
+    technologies: ["Java", "Spring Boot", "MySQL", "Ollama"], link: "https://github.com/FeeqHai/masakgramprompt_group18", linkLabel: "View code" },
   { id: "food", title: "Food Ordering System", year: "Diploma project", category: "Healthcare application", cover: food, images: [food, foodLogin], tone: "blue",
     summary: "Patient meal management for Hospital Besut.",
     description: "A web-based food ordering system for Hospital Besut’s Dietetics Unit, replacing paper-based filing to support patient meal management for nurses and dietitians.",
