@@ -31,9 +31,6 @@
 .frame-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; padding: 0 56px; display: flex; align-items: center; gap: 14px; background: #0b0d0f; }
 .frame-bottom i, .intro-row i { flex: 1; border-top: 1px dotted #6b757b; }
 .frame-bottom span:first-child { color: var(--accent); }
-.frame-side { position: absolute; top: 50%; width: 56px; height: 0; display: grid; place-items: center; font-size: 11px; color: #7f898f; }
-.frame-side span { rotate: -90deg; white-space: nowrap; }
-.frame-left { left: 0; } .frame-right { right: 0; }
 .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Intro: the centred block opens outward and lands on the header line and the bottom frame. */
@@ -61,7 +58,6 @@
 .section-label { padding: 34px 0 0; display: flex; align-items: center; gap: 22px; }
 .section-label h2 { display: flex; align-items: center; gap: 18px; font: 13px "Geist Mono", monospace; text-transform: uppercase; color: #cdd4d7; margin: 0; }
 .section-label h2 > span { color: var(--accent); }
-.scroll-hint { display: inline-flex; align-items: center; gap: 10px; font: 12px "Geist Mono", monospace; color: #a4adb3; }
 .display-heading, .contact-row h2 { font-family: "Archivo", "Inter", sans-serif; font-weight: 740; font-size: clamp(34px, 4.1vw, 60px); line-height: 1.03; font-stretch: 114%; letter-spacing: -.045em; margin: 0; }
 
 .about-section { scroll-margin-top: 72px; padding-bottom: 120px; }
@@ -117,10 +113,9 @@ html:has(dialog[open]) .invert-cursor { opacity: 0; }
 @media (min-width: 1433px) { .nav-inner { max-width: none; } }
 @media (max-width: 1180px) {
   .page-width, .nav-inner { width: calc(100% - 64px); }
-  .frame-side { display: none; } .frame-bottom { padding: 0 32px; }
+  .frame-bottom { padding: 0 32px; }
   .nav-inner { gap: 20px; } .main-nav { gap: 20px; font-size: 12px; } .sound-text { display: none; }
   .stack-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
-  .stack-controls .scroll-hint { display: none; }
   .hero h1 { font-size: 5.6vw; }
   .about-columns { gap: 48px; } .about-lead { grid-template-columns: minmax(0, 320px) 1fr; gap: 44px; }
   @keyframes intro-top { to { top: 72px; width: calc(100% - 64px); } }
@@ -153,8 +148,7 @@ html:has(dialog[open]) .invert-cursor { opacity: 0; }
   .button { padding: 0 17px; gap: 14px; font-size: 12px; }
   .work-section { padding-bottom: 60px; }
   .project-row .cover-button { border-radius: 12px; }
-  .project-row .view-project { font-size: 11px; padding: 9px 13px; top: 12px; }
-  .about-section { padding-bottom: 70px; } .about-columns { padding-top: 40px; }
+  .project-row  .about-section { padding-bottom: 70px; } .about-columns { padding-top: 40px; }
   .site-footer { padding: 54px 0 32px; }
   .footer-bottom { flex-wrap: wrap; gap: 14px 24px; margin-top: 54px; } .footer-bottom > span { margin-left: 0; }
   .standalone-page { padding-top: 40px; padding-bottom: 50px; } .page-title { font-size: 13.5vw; }

@@ -19,7 +19,7 @@ export default function ProjectDialog({ project, onClose }) {
     }
   }}>
     <div className="dialog-heading"><span className="mono">PROJECT NOTES / {project.year}</span><button className="icon-button" onClick={onClose} aria-label="Close project" autoFocus><X size={22} /></button></div>
-    <div className="dialog-cover"><ProjectCover id={project.id} /></div>
+    <div className="dialog-cover"><ProjectCover id={project.id} sizes="(min-width: 1036px) 1000px, 100vw" /></div>
     <div className="dialog-content">
       <h2 id="project-dialog-title">{project.title}</h2><p className="project-summary">{project.summary}</p>
       {project.images && <div className="project-gallery"><img src={project.images[image][0]} alt={`${project.title}: ${project.images[image][1]}`} />

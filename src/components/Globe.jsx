@@ -17,7 +17,7 @@ import srsLogin from "../assets/shots/srs-login.webp";
 import srsIncidents from "../assets/shots/srs-incidents.webp";
 import resume from "../assets/shots/t-resume.webp";
 
-// Three latitude rings. Each entry is a cover drawing or a screenshot, with its shape.
+// Three latitude rings. Each entry is a project cover or a screenshot, with its shape.
 const rings = [
   { latitude: 35, start: 20, cards: [["art", "food"], ["phone", srsPatrol], ["wide", ideas], ["art", "srs-patrol"], ["wide", masakBatch], ["page", resume]] },
   { latitude: 0, start: 0, cards: [["art", "ideas"], ["phone", srsDashboard], ["wide", foodLogin], ["art", "masakgram"], ["wide", masakTechniques], ["phone", srsLogin], ["wide", srsAdmin], ["wide", inspectionLogin]] },
@@ -108,7 +108,7 @@ export default function Globe({ ready }) {
     <div className="globe" ref={globe}>
       {[35, 0, -35].map((latitude) => <span key={latitude} className="globe-ring" style={{ "--latitude": `${latitude}deg` }} />)}
       {cards.map(({ shape, value, latitude, longitude }) => <div key={`${latitude}-${longitude}`} className={`globe-card is-${shape}`}>
-        {shape === "art" ? <ProjectCover id={value} /> : <img src={value} alt="" draggable={false} />}
+        {shape === "art" ? <ProjectCover id={value} sizes="320px" loading="eager" /> : <img src={value} alt="" draggable={false} />}
       </div>)}
     </div>
     <span className="glyph glyph-a">△</span><span className="glyph glyph-b">◇</span><span className="glyph glyph-c">○</span><span className="glyph glyph-d" /><span className="glyph glyph-e" /><span className="glyph glyph-f" />

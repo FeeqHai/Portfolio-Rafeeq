@@ -27,8 +27,6 @@
 .globe-card[data-layer="middle"] { filter: blur(.6px) saturate(.7); }
 .globe-card[data-layer="far"] { filter: blur(2.6px) saturate(.45) brightness(.7); }
 
-.globe .steam { animation: none !important; }
-
 .glyph { position: absolute; color: #9aa3a3; font: 13px "Geist Mono", monospace; opacity: .7; }
 .glyph-a { left: 9%; top: 20%; } .glyph-b { right: 8%; top: 26%; } .glyph-c { left: 20%; bottom: 7%; }
 .glyph-d, .glyph-e, .glyph-f { width: 6px; height: 6px; border: 1px solid #9aa3a3; }
