@@ -30,7 +30,7 @@
 .page-frame { position: fixed; inset: 0; z-index: 45; pointer-events: none; color: #a4adb3; }
 .frame-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; padding: 0 56px; display: flex; align-items: center; gap: 14px; background: #0b0d0f; }
 .frame-bottom i, .intro-row i { flex: 1; border-top: 1px dotted #6b757b; }
-.frame-bottom span:first-child { color: var(--accent); }
+.frame-number { color: var(--accent); }
 .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Intro: the centred block opens outward and lands on the header line and the bottom frame. */
@@ -147,7 +147,6 @@ html:has(dialog[open]) .invert-cursor { opacity: 0; }
   .hero-eyebrow { margin-bottom: 26px; font-size: 11px; gap: 14px; }
   .hero-copy > p { font-size: 16px; margin-bottom: 28px; }
   .button { padding: 0 17px; gap: 14px; font-size: 12px; }
-  .work-section { padding-bottom: 60px; }
   .project-row .cover-button { border-radius: 12px; }
   .project-row  .about-section { padding-bottom: 70px; } .about-columns { padding-top: 40px; }
   .site-footer { padding: 54px 0 32px; }

@@ -11,8 +11,8 @@ const art = {
 const entries = experiences.map((entry) => ({ ...entry, art: art[entry.id] }));
 
 export default function ExperienceTimeline() {
-  return <section className="experience-section" id="experience" data-section="02|Experience" aria-label="Experience">
-    <SectionLabel number="02">Experience</SectionLabel>
+  return <section className="experience-section" id="experience" data-section="01|Experience" aria-label="Experience">
+    <SectionLabel number="01">Experience</SectionLabel>
     <Timeline entries={entries} />
   </section>;
 }

@@ -3,7 +3,7 @@ import { Menu, X, Pause, Play } from "lucide-react";
 import { useRef, useState } from "react";
 import { usePreferences } from "../hooks/usePreferences";
 import useActiveSection from "../hooks/useActiveSection";
-const links = [["work", "Work"], ["experience", "Experience"], ["about", "About"]];
+const sections = [["experience", "Experience"], ["about", "About"]];
 export default function Navbar() {
   const location = useLocation();
   const section = useActiveSection();
@@ -19,7 +19,8 @@ export default function Navbar() {
         <span className="monogram">RH</span><span>RAFEEQ HAIQAL</span>
       </Link>
       <nav aria-label="Main navigation" className={open ? "main-nav is-open" : "main-nav"} id="main-nav">
-        {links.map(([id, label]) => <Link key={id} to={`/#${id}`} onClick={close} className={section?.id === id || location.pathname === `/${id === "work" ? "projects" : id}` ? "active" : ""}>{label}</Link>)}
+        <Link to="/projects" onClick={close} aria-current={location.pathname === "/projects" ? "page" : undefined}>Work</Link>
+        {sections.map(([id, label]) => <Link key={id} to={`/#${id}`} onClick={close} className={section?.id === id || location.pathname === `/${id}` ? "active" : ""}>{label}</Link>)}
         <Link to="/academic" onClick={close} aria-current={location.pathname === "/academic" ? "page" : undefined}>Education</Link>
         <Link to="/resume" onClick={close} aria-current={location.pathname === "/resume" ? "page" : undefined}>Resume</Link>
       </nav>

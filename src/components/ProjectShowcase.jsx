@@ -5,7 +5,7 @@ import { usePreferences } from "../hooks/usePreferences";
 import useMediaQuery from "../hooks/useMediaQuery";
 import ProjectCover from "./ProjectCover";
 import ProjectDialog from "./ProjectDialog";
-import SectionLabel from "./SectionLabel";
+import PageHeading from "./PageHeading";
 import ViewPill from "./ViewPill";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -53,28 +53,28 @@ export default function ProjectShowcase() {
 
   const project = projects[shown];
   if (!enhanced) {
-    return <section className="work-section" id="work" data-section="01|Selected work" aria-label="Selected work">
-      <SectionLabel number="01">Selected work</SectionLabel>
+    return <section className="work-section standalone-page">
+      <PageHeading title="Selected work" />
       <div className="project-list">
         {projects.map((item) => <article key={item.id} className="project-row">
           <button className="cover-button" onClick={() => setSelected(item)} aria-label={`View project: ${item.title}`}>
             <ProjectCover id={item.id} /><span className="view-project">View project</span>
           </button>
-          <div className="row-meta"><h3>{item.title}</h3><p>{item.year}</p><p>{item.category}</p></div>
+          <div className="row-meta"><h2>{item.title}</h2><p>{item.year}</p><p>{item.category}</p></div>
         </article>)}
       </div>
       {selected && <ProjectDialog key={selected.id} project={selected} onClose={() => setSelected(null)} />}
     </section>;
   }
 
-  return <section className="work-section is-enhanced" id="work" data-section="01|Selected work" aria-label="Selected work">
+  return <section className="work-section is-enhanced">
     <div ref={track} className="stack-track" style={{ height: `calc(100svh + ${last * 60}vh)` }}>
       <div className="stack-stage">
         <div className="stack-glow" aria-hidden="true">{projects.map((item, index) => <i key={item.id} className={`tone-${item.id}`} data-on={index === shown} />)}</div>
-        <h2 className="sr-only">Selected work</h2>
+        <h1 className="sr-only">Selected work</h1>
         <div className="stack-layout">
           <div className="stack-info">
-            <div key={project.id} className="stack-copy" aria-live="polite"><p>{project.year}</p><h3>{project.title}</h3><p>{project.category}</p></div>
+            <div key={project.id} className="stack-copy" aria-live="polite"><p>{project.year}</p><h2>{project.title}</h2><p>{project.category}</p></div>
             <div className="stack-index" role="group" aria-label="Choose a project">{projects.map((item, index) => <button key={item.id} onClick={() => goTo(index)} aria-label={`Show ${item.title}`} aria-pressed={shown === index} />)}</div>
             <div className="stack-controls">
               <button className="square-button" onClick={() => goTo(base - 1)} disabled={base === 0} aria-label="Previous project"><ArrowLeft size={17} /></button>

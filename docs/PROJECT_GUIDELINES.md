@@ -9,7 +9,7 @@ This is Rafeeq's personal portfolio: a static React application built with Vite 
 | `src/pages/Home.jsx` | Landing page |
 | `src/pages/About.jsx` | Personal introduction |
 | `src/pages/Academic.jsx` | Education and achievements |
-| `src/pages/Projects.jsx` | Project content |
+| `src/pages/Projects.jsx` | Work page: the project stack |
 | `src/pages/Experience.jsx` | Work experience |
 | `src/pages/Resume.jsx` | Resume presentation |
 | `src/components/` | Shared layout, navigation, cards, and effects |
@@ -36,17 +36,18 @@ Example AI request: "Update the Projects page with the details I provide. Follow
 
 ### Portfolio design and interactions
 
-The landing page follows the approved October 2026 design: charcoal surfaces, off-white Inter typography, pale-lime accents, a short introduction, orbiting project previews, a scroll-driven project stack, and an alternating experience timeline. Keep glass effects limited to the navigation and dialog backdrop. Use the existing Lucide icons for consistent stroke weight.
+The home page opens with a short introduction and a globe of project previews, followed by the experience timeline, a short biography and contact links. The projects live on their own Work page (`/projects`) as a scroll-driven stack of covers. Surfaces are charcoal with off-white text and pale-lime accents. Avoid neon borders, glows, clip-art icons and decorative labels. Use the existing Lucide icons for consistent stroke weight.
 
 - `src/data/portfolio.js` is the source for featured projects, experience entries, and contact links. Use verified facts from the supplied resume; do not invent dates, outcomes, clients, or product screenshots. The Hospital Besut project deliberately uses “Diploma project” because an exact project year was not supplied.
-- `ProjectShowcase.jsx` progressively enhances the project list on wide, tall screens. Native scrolling drives the deck; numbered project controls support keyboard selection. At narrow widths, short heights, paused motion, or reduced-motion preference, every project is displayed in a normal list.
-- A project without screenshots omits `cover` and `images` and lists `highlights` instead; the showcase renders them as a text cover. Add both image fields once real screenshots are available.
+- `ProjectShowcase.jsx` progressively enhances the project list on wide, tall screens. Native scrolling drives the stack, hovering opens a card further back, and the arrows and bars support keyboard selection. At narrow widths, short heights, paused motion, or reduced-motion preference, every project is displayed in a normal list.
+- `ProjectCover.jsx` shows one rendered product shot per project from `src/assets/covers/`, in a large and a small size. The devices are 3D models; every screen on them must be a real screenshot.
+- `ViewPill.jsx` replaces the mouse pointer over the covers. Move it with transforms only, and keep looping animations paused off screen (`useOnScreen.js`), so hovering stays smooth.
 - `ProjectDialog.jsx` uses a native modal dialog for focus containment, Escape dismissal, and focus restoration. Keep gallery controls and project text accessible without hover.
-- `OrbitCards.jsx` transforms actual screenshot thumbnails, pauses offscreen/in background tabs, and cleans up animation frames and observers. New thumbnails should be compressed assets with sensible dimensions.
+- `Globe.jsx` arranges project covers and screenshots on a sphere, pauses offscreen and in background tabs, and cleans up animation frames and observers. New thumbnails should be compressed assets with sensible dimensions.
 - Sound is optional, off by default, and only unlocked by an explicit click. Short tones are synthesized locally; no external audio services or recordings are used. Sound and motion choices persist locally when storage is available. The operating system's reduced-motion preference takes priority over the motion toggle.
 - The inverted cursor is a desktop enhancement. Preserve native cursors on touch devices, narrow layouts, dialogs, and reduced-motion settings. Keep all click targets and focus indicators usable without it.
-- Inter is served locally from `src/assets/fonts/` under the bundled OFL license. Keep the license when updating fonts.
-- Preserve all existing hash routes and the `/Portfolio-Rafeeq/` base. Homepage navigation uses hash-router section links. About, Academic, and the existing milestone gallery remain available; secondary pages load on demand.
+- Inter, Archivo and Geist Mono are served locally from `src/assets/fonts/` under their bundled OFL licenses. Keep the licenses when updating fonts.
+- Preserve all existing hash routes and the `/Portfolio-Rafeeq/` base. Experience and About in the navigation are home-page sections; Work, Education and Resume are pages. The old `/#work` link redirects to the Work page. Secondary pages load on demand.
 
 For this design, browser checks should cover intro dismissal, project selection in both scroll directions, every project dialog and gallery, Escape/focus restoration, timeline details, sound and motion preferences, mobile navigation, resume zoom/open/download, and direct-route refresh. Check a desktop viewport, a narrow mobile viewport, and a short viewport. Verify production output as well as the development server.
 

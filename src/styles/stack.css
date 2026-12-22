@@ -1,7 +1,7 @@
 .tone-inspection { --tone: #9fb0c4; } .tone-masakgram { --tone: #1f8f7a; } .tone-ideas { --tone: #e06ea2; } .tone-srs-patrol { --tone: #d9a01c; } .tone-food { --tone: #2f7fd6; }
 
-.work-section { scroll-margin-top: 72px; padding-bottom: 90px; }
-.work-section.is-enhanced { scroll-margin-top: 0; padding-bottom: 0; }
+/* The stack fills the first screen: the stage already leaves room for the fixed header. */
+.work-section.is-enhanced { margin-top: -72px; }
 .stack-track { position: relative; }
 .stack-stage { position: sticky; top: 0; height: 100svh; padding: 72px 0 34px; overflow: clip; display: flex; flex-direction: column; margin: 0 calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
 .stack-glow i { position: absolute; inset: 0; opacity: 0; background: radial-gradient(58% 62% at 58% -6%, var(--tone), transparent 72%); transition: opacity .7s; }
@@ -16,7 +16,7 @@
 .stack-copy { animation: copy-in .45s cubic-bezier(.16, 1, .3, 1); }
 @keyframes copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .stack-copy p:first-child { color: #9aa3a9; font-size: 14px; margin: 0 0 8px; }
-.stack-copy h3 { font-family: "Archivo", "Inter", sans-serif; font-weight: 700; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.1; font-stretch: 110%; letter-spacing: -.03em; margin: 0 0 12px; text-wrap: balance; }
+.stack-copy h2 { font-family: "Archivo", "Inter", sans-serif; font-weight: 700; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.1; font-stretch: 110%; letter-spacing: -.03em; margin: 0 0 12px; text-wrap: balance; }
 .stack-copy p:last-child { color: #b0b8be; font-size: 14px; margin: 0; }
 .stack-index { display: flex; gap: 6px; margin-top: 26px; }
 .stack-index button { width: 26px; height: 40px; padding: 0; background: none; border: 0; position: relative; }
@@ -47,9 +47,9 @@
 .view-pill[data-visible="true"] span { scale: 1; opacity: 1; }
 html:has(dialog[open]) .view-pill { visibility: hidden; }
 
-.project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 34px; }
+.project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; }
 .project-row .cover-button { aspect-ratio: 1.72; height: auto; border-radius: 16px; }
 .project-row .view-project { left: auto; right: 14px; top: auto; bottom: 14px; padding: 11px 16px; font-size: 13px; transform: none; }
 .row-meta { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding-top: 18px; }
-.row-meta h3 { font-family: "Archivo", "Inter", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; font-stretch: 110%; letter-spacing: -.03em; margin: 0; }
+.row-meta h2 { font-family: "Archivo", "Inter", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; font-stretch: 110%; letter-spacing: -.03em; margin: 0; }
 .row-meta p { margin: 0; align-self: center; color: #a9b2b8; font-size: 14px; }

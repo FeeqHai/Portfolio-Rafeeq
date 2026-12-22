@@ -3,7 +3,7 @@ import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { social } from "../data/portfolio";
 import Scramble from "./Scramble";
 export default function Footer() {
-  return <footer className="site-footer page-width" id="contact" data-section="04|Contact">
+  return <footer className="site-footer page-width" id="contact" data-section="03|Contact">
     <div className="contact-row"><h2>Let’s build something useful.</h2><div className="button-row">
       <a className="button button-primary" href={`mailto:${social.email}`}><Scramble>Email me</Scramble> <ArrowUpRight size={17} /></a>
       <Link className="button" to="/resume"><Scramble>View resume</Scramble> <ArrowUpRight size={17} /></Link>
