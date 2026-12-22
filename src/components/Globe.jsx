@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePreferences } from "../hooks/usePreferences";
 import ProjectCover from "./ProjectCover";
-import dashboard from "../assets/iptroDashboard.webp";
 import inspection from "../assets/shots/t-inspection.webp";
 import inspectionLogin from "../assets/shots/t-inspection-login.webp";
 import food from "../assets/shots/t-food.webp";
@@ -30,12 +29,12 @@ const cards = rings.flatMap(({ latitude, start, cards: items }) => items.map(([s
 const toRadians = Math.PI / 180;
 
 export default function Globe({ ready }) {
-  const root = useRef(null), globe = useRef(null), panel = useRef(null);
+  const root = useRef(null), globe = useRef(null);
   const kept = useRef({ spin: -24, growth: 0 });
   const { motion } = usePreferences();
 
   useEffect(() => {
-    const scene = root.current, sphere = globe.current, front = panel.current;
+    const scene = root.current, sphere = globe.current;
     const nodes = Array.from(sphere.querySelectorAll(".globe-card"));
     let frame = 0, last = 0, visible = false, width = 0;
     let spin = kept.current.spin, velocity = 0, growth = motion ? kept.current.growth : 1;
@@ -52,7 +51,8 @@ export default function Globe({ ready }) {
       leanY += (targetY - leanY) * 0.05;
       const fullRadius = width * 0.43;
       const radius = fullRadius * (0.25 + eased * 0.75);
-      const size = Math.min(1.25, fullRadius / 290);
+      // Cards are laid out larger than shown so they stay sharp near the front.
+      const size = fullRadius / 375;
       const pitch = -5 - leanY * 9;
       sphere.style.transform = `rotateX(${pitch}deg) rotateY(${spin + leanX * 10}deg)`;
       sphere.style.setProperty("--radius", `${radius}px`);
@@ -65,8 +65,6 @@ export default function Globe({ ready }) {
         const layer = depth > 0.1 ? "near" : depth > -0.45 ? "middle" : "far";
         if (node.dataset.layer !== layer) node.dataset.layer = layer;
       });
-      front.style.transform = `translate(-50%, -50%) translateZ(${radius * 0.98}px) rotateY(${-17 + leanX * 14}deg) rotateX(${7 - leanY * 10}deg) rotateZ(1.5deg) scale(${0.7 + eased * 0.3})`;
-      front.style.opacity = String(eased);
       frame = motion && visible && !document.hidden ? requestAnimationFrame(draw) : 0;
     }
     function start() { cancelAnimationFrame(frame); last = 0; width = scene.clientWidth; draw(); }
@@ -113,7 +111,6 @@ export default function Globe({ ready }) {
         {shape === "art" ? <ProjectCover id={value} /> : <img src={value} alt="" draggable={false} />}
       </div>)}
     </div>
-    <div className="globe-panel" ref={panel}><img src={dashboard} alt="" draggable={false} /></div>
     <span className="glyph glyph-a">△</span><span className="glyph glyph-b">◇</span><span className="glyph glyph-c">○</span><span className="glyph glyph-d" /><span className="glyph glyph-e" /><span className="glyph glyph-f" />
   </div>;
 }

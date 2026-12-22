@@ -12,12 +12,12 @@
 .phone img { border-radius: 2.3cqw; }
 .panel { border-radius: .9cqw; overflow: hidden; box-shadow: 0 0 0 .12cqw #ffffff3d, 0 3cqw 7cqw #000a; }
 
-.cover-inspection { background: radial-gradient(90cqw 70cqw at 78% -8%, #19a5a0 0%, #0b5557 34%, #062426 62%, #05090b 100%); }
+.cover-inspection .cover-scene { background: radial-gradient(140cqw 110cqw at 78% -8%, #19a5a0 0%, #0b5557 34%, #062426 62%, #05090b 100%); }
 .inspection-laptop { width: 72cqw; left: 20cqw; top: 23cqh; transform: rotateX(5deg) rotateY(-13deg) rotateZ(1deg); }
 .inspection-login { width: 34cqw; aspect-ratio: 1.6; left: 5cqw; top: 46cqh; z-index: 2; transform: translateZ(8cqw) rotateY(16deg); }
 .inspection-login img { object-position: center; transform: scale(1.5); }
 
-.cover-masakgram { background: radial-gradient(70cqw 60cqw at 8% 108%, #ff7a1a 0%, #a13a07 30%, #35140a 58%, #120c0a 100%); }
+.cover-masakgram .cover-scene { background: radial-gradient(110cqw 94cqw at 8% 108%, #ff7a1a 0%, #a13a07 30%, #35140a 58%, #120c0a 100%); }
 .masak-mark { left: 7cqw; top: 26cqh; text-align: left; color: #ff8a2b; }
 .masak-mark .bowl { width: 21cqw; display: block; filter: drop-shadow(0 0 4cqw #ff7a1a80); }
 .masak-mark p { margin: 3.5cqw 0 0; font-family: "Archivo", "Inter", sans-serif; font-weight: 750; font-size: 4.7cqw; line-height: 1; font-stretch: 116%; letter-spacing: -.035em; color: #fff4ea; }
@@ -28,7 +28,7 @@
 .steam:nth-of-type(3) { animation-delay: -1.8s !important; }
 @keyframes steam { 0%, 100% { opacity: .35; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-2px); } }
 
-.cover-ideas { background: radial-gradient(60cqw 50cqw at 85% 100%, #ff5fb7 0%, #ff5fb700 70%), linear-gradient(135deg, #3d17c8 0%, #7a35f0 48%, #b45cff 100%); }
+.cover-ideas .cover-scene { background: radial-gradient(94cqw 78cqw at 85% 100%, #ff5fb7 0%, #ff5fb700 70%), linear-gradient(135deg, #3d17c8 0%, #7a35f0 48%, #b45cff 100%); }
 .ideas-word { left: 0; right: 0; top: 8cqh; margin: 0; text-align: center; font-family: "Archivo", "Inter", sans-serif; font-weight: 850; font-size: 25cqw; line-height: .86; font-stretch: 125%; letter-spacing: -.055em; color: #ffffffe8; }
 .ideas-laptop { width: 58cqw; left: 21cqw; top: 40cqh; transform: rotateX(7deg); }
 .ideas-about { width: 27cqw; aspect-ratio: 1.5; left: 70cqw; top: 58cqh; z-index: 2; transform: translateZ(6cqw) rotateY(-20deg) rotateZ(3deg); }

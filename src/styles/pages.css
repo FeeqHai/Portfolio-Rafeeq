@@ -150,7 +150,6 @@ html:has(dialog[open]) .invert-cursor { opacity: 0; }
   .hero-copy { padding-top: 46px; }
   .hero-eyebrow { margin-bottom: 26px; font-size: 11px; gap: 14px; }
   .hero-copy > p { font-size: 16px; margin-bottom: 28px; }
-  .globe-panel { width: 47%; }
   .button { padding: 0 17px; gap: 14px; font-size: 12px; }
   .work-section { padding-bottom: 60px; }
   .project-row .cover-button { border-radius: 12px; }
