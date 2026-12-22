@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePreferences } from "../hooks/usePreferences";
+import useOnScreen from "../hooks/useOnScreen";
 import ProjectCover from "./ProjectCover";
 import inspection from "../assets/shots/t-inspection.webp";
 import inspectionLogin from "../assets/shots/t-inspection-login.webp";
@@ -32,6 +33,7 @@ export default function Globe({ ready }) {
   const root = useRef(null), globe = useRef(null);
   const kept = useRef({ spin: -24, growth: 0 });
   const { motion } = usePreferences();
+  useOnScreen(root);
 
   useEffect(() => {
     const scene = root.current, sphere = globe.current;
@@ -74,6 +76,7 @@ export default function Globe({ ready }) {
     resize.observe(scene);
 
     function move(event) {
+      if (!visible) return;
       const bounds = scene.getBoundingClientRect();
       targetX = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 1.4));
       targetY = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 1.4));

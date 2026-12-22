@@ -3,9 +3,9 @@
 .work-section { scroll-margin-top: 72px; padding-bottom: 90px; }
 .work-section.is-enhanced { scroll-margin-top: 0; padding-bottom: 0; }
 .stack-track { position: relative; }
-.stack-stage { position: sticky; top: 0; height: 100svh; padding: 72px 0 34px; overflow: clip; display: flex; flex-direction: column; margin: 0 calc(50% - 50vw); padding-inline: calc(50vw - 50%); transition: --tone .8s; }
-.stack-glow { position: absolute; inset: 0; opacity: .26; background: radial-gradient(58% 62% at 58% -6%, var(--tone), transparent 72%); }
-@property --tone { syntax: "<color>"; inherits: true; initial-value: #9fb0c4; }
+.stack-stage { position: sticky; top: 0; height: 100svh; padding: 72px 0 34px; overflow: clip; display: flex; flex-direction: column; margin: 0 calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
+.stack-glow i { position: absolute; inset: 0; opacity: 0; background: radial-gradient(58% 62% at 58% -6%, var(--tone), transparent 72%); transition: opacity .7s; }
+.stack-glow i[data-on="true"] { opacity: .26; }
 .stack-controls { display: flex; gap: 8px; margin-top: 14px; }
 .square-button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #515a60; background: #0b0d0fb3; transition: background .25s, color .25s, transform .2s; }
 .square-button:not(:disabled):hover { background: var(--paper); color: #0b0d0f; }
@@ -31,16 +31,21 @@
 .stack-card { position: absolute; inset: 0; pointer-events: auto; border-radius: 20px; background: #15181b; transition: transform .6s cubic-bezier(.4, 0, .2, 1), opacity .45s; transform: translate3d(0, 0, calc(var(--depth) * -80px)); box-shadow: 0 -10px 34px #0000004d, 0 18px 60px #0009; }
 .stack-card[data-place="lowered"] { transform: translate3d(0, calc(100% - 26px), calc(var(--depth) * -80px)); }
 .stack-card[data-place="gone"] { transform: translate3d(0, 125%, 0); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .6s cubic-bezier(.4, 0, .2, 1), opacity .45s .1s, visibility 0s .6s; }
-.stack-card .cover-art { transition: filter .6s; }
-.stack-card[data-place="waiting"] .cover-art { filter: brightness(calc(.98 - var(--depth) * .06)); }
+/* Shade over the cards further back. Only its opacity changes, so nothing has to be repainted. */
+.stack-card .cover-button::after { content: ""; position: absolute; inset: 0; background: #08090a; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.stack-card[data-place="waiting"] .cover-button::after { opacity: calc(.02 + var(--depth) * .06); }
 
 .cover-button { display: block; width: 100%; height: 100%; border: 0; padding: 0; background: none; position: relative; border-radius: inherit; overflow: hidden; }
 .cover-button:focus-visible { outline-offset: -8px; }
-.view-project { position: absolute; left: var(--pill-x, 50%); top: var(--pill-y, 46px); padding: 13px 20px; border: 1px solid #ffffff38; border-radius: 100px; background: #101214; color: var(--paper); font-family: "Archivo", "Inter", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: -.005em; line-height: 1; white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); transition: left .28s cubic-bezier(.2, .8, .2, 1), top .28s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.view-project, .view-pill span { display: block; padding: 13px 20px; border: 1px solid #ffffff38; border-radius: 100px; background: #101214; color: var(--paper); font-family: "Archivo", "Inter", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: -.005em; line-height: 1; white-space: nowrap; }
+/* Fixed label for keyboard and touch. With a mouse, ViewPill takes its place. */
+.view-project { position: absolute; z-index: 1; left: 50%; top: 24px; transform: translateX(-50%); pointer-events: none; transition: opacity .3s; }
 .stack-card:not([data-place="shown"]) .view-project { opacity: 0; }
-@media (hover: hover) { .stack-card .cover-button:not(:hover, :focus-visible) .view-project { opacity: 0; } }
-/* The pill replaces the page cursor while it is being carried. */
-html:has(.stack-card[data-place="shown"] .cover-button:hover) .invert-cursor { opacity: 0; }
+@media (hover: hover) { .stack-card .cover-button:not(:focus-visible) .view-project { opacity: 0; } }
+.view-pill { position: fixed; z-index: 390; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.view-pill span { translate: -50% -50%; scale: .6; opacity: 0; transition: scale .22s cubic-bezier(.2, .9, .3, 1), opacity .16s; }
+.view-pill[data-visible="true"] span { scale: 1; opacity: 1; }
+html:has(dialog[open]) .view-pill { visibility: hidden; }
 
 .project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 34px; }
 .project-row .cover-button { aspect-ratio: 1.72; height: auto; border-radius: 16px; }

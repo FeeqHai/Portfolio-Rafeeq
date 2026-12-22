@@ -33,4 +33,5 @@
 .glyph-d { right: 20%; top: 8%; } .glyph-e { right: 5%; bottom: 25%; background: var(--accent); border: 0; opacity: 1; } .glyph-f { left: 5%; bottom: 36%; }
 [data-motion="true"] .glyph { animation: drift 9s ease-in-out infinite alternate; }
 [data-motion="true"] .glyph-b, [data-motion="true"] .glyph-e { animation-duration: 12s; animation-direction: alternate-reverse; }
+[data-onscreen="false"] .glyph { animation-play-state: paused !important; }
 @keyframes drift { from { transform: translate(-7px, 9px); } to { transform: translate(9px, -13px) rotate(24deg); } }

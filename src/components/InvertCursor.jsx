@@ -8,22 +8,24 @@ export default function InvertCursor() {
   useEffect(() => {
     if (!enabled) return;
     const node = cursor.current, [disc, dot] = node.children;
-    let frame = 0, x = -100, y = -100, trailX = x, trailY = y, shown = false;
+    let frame = 0, x = -100, y = -100, trailX = x, trailY = y, shown = false, hidden = false;
     function follow() {
       trailX += (x - trailX) * 0.16; trailY += (y - trailY) * 0.16;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       disc.style.transform = `translate3d(${trailX}px, ${trailY}px, 0)`;
-      frame = Math.abs(x - trailX) + Math.abs(y - trailY) > 0.2 ? requestAnimationFrame(follow) : 0;
+      frame = !hidden && Math.abs(x - trailX) + Math.abs(y - trailY) > 0.2 ? requestAnimationFrame(follow) : 0;
     }
     function move(event) {
       if (event.pointerType === "touch") return;
       x = event.clientX; y = event.clientY;
       if (!shown) { shown = true; trailX = x; trailY = y; node.dataset.visible = "true"; document.documentElement.classList.add("custom-cursor"); }
+      if (hidden) { trailX = x; trailY = y; return; }
       if (!frame) frame = requestAnimationFrame(follow);
     }
     function hover(event) {
       const target = event.target;
-      node.dataset.mode = target.closest?.("a, button, summary") ? "control" : target.closest?.("[data-cursor='large']") ? "large" : "default";
+      hidden = Boolean(target.closest?.(".stack-card")); // The "View project" label is the pointer there.
+      node.dataset.mode = hidden ? "hidden" : target.closest?.("a, button, summary") ? "control" : target.closest?.("[data-cursor='large']") ? "large" : "default";
     }
     function hide() { shown = false; node.dataset.visible = "false"; document.documentElement.classList.remove("custom-cursor"); }
     window.addEventListener("pointermove", move, { passive: true });

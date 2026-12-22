@@ -1,7 +1,12 @@
+import { useRef } from "react";
+import useOnScreen from "../hooks/useOnScreen";
+
 /** Diagram of the service-order workflow described in the entry it belongs to. */
 export function WorkflowArt() {
+  const root = useRef(null);
+  useOnScreen(root);
   const steps = [["Requester", 88], ["Planner", 250], ["Mechanical engineer", 412]];
-  return <div className="art-workflow"><svg viewBox="0 0 500 250" role="img" aria-label="Service order passing from requester to planner to mechanical engineer">
+  return <div ref={root} className="art-workflow"><svg viewBox="0 0 500 250" role="img" aria-label="Service order passing from requester to planner to mechanical engineer">
     <defs><pattern id="dot-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#3b454b" /></pattern></defs>
     <rect width="500" height="250" fill="url(#dot-grid)" />
     <path className="flow-line" d="M88 125H412" />

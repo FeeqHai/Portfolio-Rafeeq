@@ -6,13 +6,14 @@ import useMediaQuery from "../hooks/useMediaQuery";
 import ProjectCover from "./ProjectCover";
 import ProjectDialog from "./ProjectDialog";
 import SectionLabel from "./SectionLabel";
+import ViewPill from "./ViewPill";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const last = projects.length - 1;
 const stepSize = () => window.innerHeight * 0.6;
 
 export default function ProjectShowcase() {
-  const track = useRef(null);
+  const track = useRef(null), stack = useRef(null);
   const [base, setBase] = useState(0); // Front of the stack, set by scrolling.
   const [peek, setPeek] = useState(null); // A card further back, opened by hovering.
   const [selected, setSelected] = useState(null);
@@ -45,12 +46,6 @@ export default function ProjectShowcase() {
     setPeek(null);
     window.scrollTo({ top: top + clamp(index, 0, last) * stepSize(), behavior: "smooth" });
   }
-  // The "View project" pill rides along with the mouse, in the card's own coordinates.
-  function carryPill(event) {
-    if (event.pointerType !== "mouse") return;
-    event.currentTarget.style.setProperty("--pill-x", `${event.nativeEvent.offsetX}px`);
-    event.currentTarget.style.setProperty("--pill-y", `${event.nativeEvent.offsetY}px`);
-  }
   function placement(index) {
     if (index < base) return "gone";
     return index < shown ? "lowered" : index === shown ? "shown" : "waiting";
@@ -74,8 +69,8 @@ export default function ProjectShowcase() {
 
   return <section className="work-section is-enhanced" id="work" data-section="01|Selected work" aria-label="Selected work">
     <div ref={track} className="stack-track" style={{ height: `calc(100svh + ${last * 60}vh)` }}>
-      <div className={`stack-stage tone-${project.id}`}>
-        <div className="stack-glow" aria-hidden="true" />
+      <div className="stack-stage">
+        <div className="stack-glow" aria-hidden="true">{projects.map((item, index) => <i key={item.id} className={`tone-${item.id}`} data-on={index === shown} />)}</div>
         <h2 className="sr-only">Selected work</h2>
         <div className="stack-layout">
           <div className="stack-info">
@@ -86,13 +81,13 @@ export default function ProjectShowcase() {
               <button className="square-button" onClick={() => goTo(base + 1)} disabled={base === last} aria-label="Next project"><ArrowRight size={17} /></button>
             </div>
           </div>
-          <div className="stack" onPointerLeave={() => setPeek(null)}>
+          <div ref={stack} className="stack" onPointerLeave={() => setPeek(null)}>
             <div className="stack-cards">
               {projects.map((item, index) => {
                 const place = placement(index);
                 return <article key={item.id} className="stack-card" data-place={place} style={{ "--depth": Math.max(0, index - base), zIndex: projects.length - index }}
                   onPointerMove={(event) => { if ((event.movementX || event.movementY) && event.pointerType === "mouse" && peek !== index) setPeek(index); }}>
-                  <button className="cover-button" onPointerMove={carryPill} tabIndex={place === "shown" ? 0 : -1} aria-hidden={place !== "shown"} aria-label={`View project: ${item.title}`} onClick={() => place === "shown" ? setSelected(item) : setPeek(index)}>
+                  <button className="cover-button" tabIndex={place === "shown" ? 0 : -1} aria-hidden={place !== "shown"} aria-label={`View project: ${item.title}`} onClick={() => place === "shown" ? setSelected(item) : setPeek(index)}>
                     <ProjectCover id={item.id} />
                     <span className="view-project">View project</span>
                   </button>
@@ -103,6 +98,7 @@ export default function ProjectShowcase() {
         </div>
       </div>
     </div>
+    <ViewPill area={stack} />
     {selected && <ProjectDialog key={selected.id} project={selected} onClose={() => setSelected(null)} />}
   </section>;
 }

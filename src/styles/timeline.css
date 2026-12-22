@@ -54,6 +54,7 @@
 .flow-line { stroke: #87939a; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; stroke-width: 1.6; }
 .flow-token { fill: var(--accent); offset-path: path("M88 125H412"); }
 [data-motion="true"] .flow-token { animation: flow 3.6s ease-in-out infinite alternate; }
+[data-onscreen="false"] .flow-token { animation-play-state: paused !important; }
 @keyframes flow { to { offset-distance: 100%; } }
 .flow-number { font: 15px "Geist Mono", monospace; fill: var(--paper); }
 .flow-label { font: 12px "Geist Mono", monospace; fill: #aeb7bc; }

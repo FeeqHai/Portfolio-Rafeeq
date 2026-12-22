@@ -76,7 +76,7 @@
 .social-links a { padding: 8px; } .social-links a:hover { color: var(--accent); }
 
 /* Cursor */
-.invert-cursor { position: fixed; inset: 0; z-index: 400; mix-blend-mode: exclusion; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.invert-cursor { position: fixed; left: 0; top: 0; z-index: 400; mix-blend-mode: exclusion; pointer-events: none; opacity: 0; transition: opacity .2s; }
 .invert-cursor[data-visible="true"] { opacity: 1; }
 .invert-cursor > span { position: absolute; left: 0; top: 0; will-change: transform; }
 .invert-cursor i { position: absolute; border-radius: 50%; background: #fff; translate: -50% -50%; transition: width .35s cubic-bezier(.2, 0, 0, 1), height .35s cubic-bezier(.2, 0, 0, 1), opacity .35s; }
@@ -86,6 +86,7 @@
 .invert-cursor[data-mode="control"] .cursor-disc i { width: 62px; height: 62px; opacity: 1; background: transparent; box-shadow: inset 0 0 0 1.5px #fff; }
 .invert-cursor[data-mode="large"] .cursor-dot i { width: 0; height: 0; }
 .invert-cursor[data-mode="large"] .cursor-disc i { width: 132px; height: 132px; opacity: 1; }
+.invert-cursor[data-mode="hidden"] { visibility: hidden; }
 html:has(dialog[open]) .invert-cursor { opacity: 0; }
 
 /* Inner pages */
