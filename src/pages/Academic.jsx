@@ -19,10 +19,10 @@ const academicHistory = [
   {
     id: 1,
     institution: "Universiti Teknikal Malaysia Melaka (UTeM)",
-    degree: "Bachelor of Information Technology",
+    degree: "Bachelor of Computer Science (Software Development) with Honours",
     yearStart: "2024",
     yearEnd: "Present",
-    result: "Current CGPA: 3.49",
+    result: "Current CGPA: 3.60",
     images: [
       ftmkImg,
       budiPenyayangImg,
@@ -35,7 +35,7 @@ const academicHistory = [
     id: 2,
     institution: "Politeknik Besut Terengganu",
     degree: "Diploma in Information Technology (Digital Technology)",
-    yearStart: "2022",
+    yearStart: "2020",
     yearEnd: "2024",
     result: "CGPA: 3.92",
     images: [
@@ -278,11 +278,11 @@ function Academic() {
           <div
             key={item.id}
             ref={(el) => (slidesRef.current[index + 1] = el)}
-            className="absolute inset-0 flex items-center justify-center px-6"
+            className="absolute inset-0 flex items-center justify-center px-6 pt-16 lg:pt-0"
             style={{ opacity: 0 }}
           >
             <div className="w-full max-w-7xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center h-full">
                 {/* Content */}
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   {/* Year */}
@@ -315,7 +315,7 @@ function Academic() {
                 <div
                   className={`${
                     index % 2 === 1 ? "lg:order-1" : ""
-                  } h-[300px] md:h-[500px] w-full`}
+                  } h-[230px] md:h-[500px] w-full`}
                 >
                   <MagicBento images={item.images} spotlightRadius={310} />
                 </div>
