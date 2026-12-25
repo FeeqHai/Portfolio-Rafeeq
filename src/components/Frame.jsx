@@ -2,7 +2,7 @@ import { useLocation } from "react-router-dom";
 import useActiveSection from "../hooks/useActiveSection";
 import Clock from "./Clock";
 
-const pages = { "/projects": "Work", "/about": "About", "/academic": "Education", "/experience": "Milestones", "/resume": "Resume" };
+const pages = { "/projects": "Projects", "/journey": "Experience & Education", "/playground": "Playground", "/about": "About", "/academic": "Education", "/experience": "Milestones", "/resume": "Resume" };
 
 /** Persistent page frame: current section and clock along the bottom. */
 export default function Frame() {

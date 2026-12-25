@@ -1,5 +1,7 @@
 # Rafeeq's portfolio
 
+> **Work in progress (this branch):** the home page is becoming a playable room. It is not finished and not on the live site. See the [guide to the room's code](room-art/README.md).
+
 A personal portfolio built with React 19, Vite 7, Tailwind CSS 4, and React Router, presenting projects, experience, education, and a resume.
 
 ## Local development

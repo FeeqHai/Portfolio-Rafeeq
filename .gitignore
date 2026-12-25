@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Room pictures made while testing
+__pycache__
+room-art/renders
+room-art/page-checks/pictures

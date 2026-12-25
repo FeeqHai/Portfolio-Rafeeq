@@ -6,6 +6,8 @@ import Projects from "./pages/Projects";
 const About = lazy(() => import("./pages/About"));
 const Academic = lazy(() => import("./pages/Academic"));
 const Resume = lazy(() => import("./pages/Resume"));
+const Journey = lazy(() => import("./pages/Journey"));
+const Playground = lazy(() => import("./pages/Playground"));
 const Experience = lazy(() => import("./pages/Experience"));
 
 function Deferred({ children }) {
@@ -22,6 +24,8 @@ function App() {
         <Route path="projects" element={<Projects />} />
         <Route path="resume" element={<Deferred><Resume /></Deferred>} />
         <Route path="experience" element={<Deferred><Experience /></Deferred>} />
+        <Route path="journey" element={<Deferred><Journey /></Deferred>} />
+        <Route path="playground" element={<Deferred><Playground /></Deferred>} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>
