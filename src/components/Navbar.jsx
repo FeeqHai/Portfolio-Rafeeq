@@ -2,11 +2,9 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Pause, Play } from "lucide-react";
 import { useRef, useState } from "react";
 import { usePreferences } from "../hooks/usePreferences";
-import useActiveSection from "../hooks/useActiveSection";
-const sections = [["experience", "Experience"], ["about", "About"]];
+const pages = [["/projects", "Projects"], ["/journey", "Experience & Education"], ["/playground", "Playground"], ["/about", "About"], ["/resume", "Resume"]];
 export default function Navbar() {
   const location = useLocation();
-  const section = useActiveSection();
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
   const { sound, toggleSound, motion, togglePaused, paused, reduced } = usePreferences();
@@ -19,10 +17,7 @@ export default function Navbar() {
         <span className="monogram">RH</span><span>RAFEEQ HAIQAL</span>
       </Link>
       <nav aria-label="Main navigation" className={open ? "main-nav is-open" : "main-nav"} id="main-nav">
-        <Link to="/projects" onClick={close} aria-current={location.pathname === "/projects" ? "page" : undefined}>Work</Link>
-        {sections.map(([id, label]) => <Link key={id} to={`/#${id}`} onClick={close} className={section?.id === id || location.pathname === `/${id}` ? "active" : ""}>{label}</Link>)}
-        <Link to="/academic" onClick={close} aria-current={location.pathname === "/academic" ? "page" : undefined}>Education</Link>
-        <Link to="/resume" onClick={close} aria-current={location.pathname === "/resume" ? "page" : undefined}>Resume</Link>
+        {pages.map(([path, label]) => <Link key={path} to={path} onClick={close} aria-current={location.pathname === path ? "page" : undefined}>{label}</Link>)}
       </nav>
       <div className="nav-controls">
         <button className="sound-toggle" data-sound-toggle onClick={toggleSound} aria-pressed={sound} aria-label={sound ? "Turn sound off" : "Turn sound on"}>

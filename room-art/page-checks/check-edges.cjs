@@ -1,0 +1,6 @@
+// every drawing against the room without him, at 1:1: outer edges and the certificates
+const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1200}});await p.goto('http://localhost:4173/Portfolio-Rafeeq/');await p.waitForFunction(()=>!document.querySelector('.room-cover'));await p.waitForTimeout(4000);
+const {createHash}=require('crypto');await p.addStyleTag({content:'.room-tag,.room-led,.cursor{display:none!important}.room{height:56.25vw!important}.room-stage{bottom:0!important}'});
+for(const n of ['none','tv','w2','cert1','cert3','t3']){await p.evaluate(n=>{let s=document.getElementById('dbg')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'dbg'}));const imgs=[...document.querySelectorAll('.room-stage>img')].slice(1);imgs.forEach(i=>i.classList.toggle('dbg',i.src.match(/(\w+)[^/]*\.webp/)[1]===n));s.textContent='.room-stage>img:not(.room-base){visibility:hidden!important}.room-stage>img.dbg{visibility:visible!important}'},n);await p.waitForTimeout(80);const e=await p.$('.room-stage');await e.screenshot({path:__dirname+'/pictures/e-'+n+'.png'})}
+await b.close()})()
